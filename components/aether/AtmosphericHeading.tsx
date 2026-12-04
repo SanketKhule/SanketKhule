@@ -62,12 +62,12 @@ export function AtmosphericHeading({
 }
 
 type SectionHeadingProps = {
-  index: string;
   eyebrow: string;
   title: string;
+  description?: string;
 };
 
-export function SectionHeading({ index, eyebrow, title }: SectionHeadingProps) {
+export function SectionHeading({ eyebrow, title, description }: SectionHeadingProps) {
   return (
     <div className="section-heading">
       <motion.div
@@ -77,11 +77,12 @@ export function SectionHeading({ index, eyebrow, title }: SectionHeadingProps) {
         viewport={{ once: true, margin: "-12% 0px" }}
         transition={{ duration: 0.8, ease: EASE }}
       >
-        <span className="section-number">{index}</span>
+        <span className="section-spark" aria-hidden="true" />
         <span className="section-rule" aria-hidden="true" />
         <span className="section-eyebrow">{eyebrow}</span>
       </motion.div>
       <AtmosphericHeading text={title} />
+      {description ? <p className="section-description">{description}</p> : null}
     </div>
   );
 }

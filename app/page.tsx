@@ -1,18 +1,18 @@
 "use client";
 
 import {
-  ArrowUp,
-  ArrowUpRight,
   Code2,
   Database,
   Download,
   Mail,
   MapPin,
   Menu,
+  Moon,
   Phone,
   Server,
   Smartphone,
   Sparkles,
+  Sun,
   Volume2,
   VolumeX,
   X,
@@ -34,6 +34,7 @@ import {
   EASE,
   SectionHeading,
 } from "@/components/aether/AtmosphericHeading";
+import GlassPanel from "@/components/aether/GlassPanel";
 import MagneticButton from "@/components/aether/MagneticButton";
 import OrbitalArtwork from "@/components/aether/OrbitalArtwork";
 import ProjectCard, { type Project } from "@/components/aether/ProjectCard";
@@ -48,6 +49,8 @@ type Experience = {
   certificateUrl?: string;
 };
 
+type Theme = "dark" | "light";
+
 const navItems = ["Home", "About", "Projects", "Experience", "Skills", "Contact"];
 
 const projects: Project[] = [
@@ -57,7 +60,7 @@ const projects: Project[] = [
     summary:
       "A smart hiring platform with candidate matching, role discovery, dashboards, and scalable API flows for recruiters and applicants.",
     stack: ["React", "Node.js", "Express", "MongoDB", "AI Integration"],
-    tone: "230, 244, 174",
+    tone: "142, 167, 199",
   },
   {
     name: "Car Modification & Garage App",
@@ -65,7 +68,7 @@ const projects: Project[] = [
     summary:
       "A garage management and car customization experience built for bookings, services, user profiles, and real-world workshop workflows.",
     stack: ["React Native", "Expo", "Node.js", "MongoDB"],
-    tone: "212, 155, 133",
+    tone: "196, 178, 216",
   },
   {
     name: "Expense Tracker + Data Analytics Dashboard",
@@ -73,7 +76,7 @@ const projects: Project[] = [
     summary:
       "A finance dashboard with expense categorization, visual analytics, trend tracking, and clean reporting for smarter decisions.",
     stack: ["Next.js", "TypeScript", "PostgreSQL", "Data Analysis"],
-    tone: "166, 185, 175",
+    tone: "220, 234, 245",
   },
   {
     name: "Real-Time Chat App",
@@ -81,7 +84,7 @@ const projects: Project[] = [
     summary:
       "A real-time messaging product with authentication, live conversations, responsive UI, and backend APIs designed for speed.",
     stack: ["React", "Node.js", "Express", "MongoDB", "Socket APIs"],
-    tone: "230, 244, 174",
+    tone: "142, 167, 199",
   },
   {
     name: "Food Delivery / E-Commerce App",
@@ -89,7 +92,7 @@ const projects: Project[] = [
     summary:
       "A modern ordering platform with product browsing, cart flows, checkout-ready architecture, and mobile-first interface patterns.",
     stack: ["React", "Redux", "Tailwind CSS", "Node.js"],
-    tone: "212, 155, 133",
+    tone: "196, 178, 216",
   },
   {
     name: "Habit Tracker",
@@ -97,7 +100,7 @@ const projects: Project[] = [
     summary:
       "A full stack habit tracking app for managing routines, monitoring daily progress, and building consistent streaks with a clean dashboard experience.",
     stack: ["Next.js", "MongoDB", "Express", "React"],
-    tone: "166, 185, 175",
+    tone: "220, 234, 245",
     demoUrl: "https://habit-flow-sand.vercel.app/",
     image: "/Habit_Tracker.png",
   },
@@ -107,22 +110,24 @@ const projects: Project[] = [
     summary:
       "A construction company website with project showcases, service listings, contact forms, and a responsive design for client engagement.",
     stack: ["Next.js", "MongoDB", "Express"],
-    tone: "230, 244, 174",
+    tone: "142, 167, 199",
     demoUrl: "https://5dunitedbuilders.site/",
+    image: "/Construction_Website.png",
   },
 ];
 
 const stats = [
-  { value: "6+", label: "Projects Shipped" },
-  { value: "2", label: "Databases" },
-  { value: "2026", label: "Portfolio Edition" },
-  { value: "3", label: "Languages" },
+  { value: "07", label: "Selected builds" },
+  { value: "02", label: "Database systems" },
+  { value: "04", label: "Product disciplines" },
+  { value: "24/7", label: "Curiosity online" },
 ];
 
 const skillGroups = [
   {
     title: "Frontend",
     icon: Code2,
+    description: "Interfaces with clarity, speed, and composable architecture.",
     items: [
       "HTML5",
       "CSS3",
@@ -138,16 +143,19 @@ const skillGroups = [
   {
     title: "Backend",
     icon: Server,
+    description: "Reliable services and APIs shaped around real product flows.",
     items: ["Node.js", "Express.js", "API Integration", "Performance Optimization", "REST Architecture"],
   },
   {
     title: "Database",
     icon: Database,
+    description: "Thoughtful schemas, durable data, and efficient queries.",
     items: ["MongoDB", "PostgreSQL", "Data Modeling", "Database Management"],
   },
   {
     title: "Mobile & Tools",
     icon: Smartphone,
+    description: "Cross-platform delivery from prototype through deployment.",
     items: ["React Native", "Expo", "Python", "GitHub", "Vercel", "DSA", "Data Science"],
   },
 ];
@@ -166,7 +174,7 @@ const experiences: Experience[] = [
   {
     role: "Full Stack Development",
     company: "SkillHub Classes, Chhatrapati Sambhajinagar",
-    period: "2025 - 2026",
+    period: "2025 — 2026",
     location: "Maharashtra, India",
     details: [
       "Focused on modern MERN and Next.js application development with responsive UI, backend APIs, and database workflows.",
@@ -180,12 +188,12 @@ const education = [
   {
     title: "Bachelor of Computer Science",
     org: "Dr. Babasaheb Ambedkar University, Chhatrapati Sambhajinagar",
-    year: "2020 - 2024",
+    year: "2020 — 2024",
   },
   {
     title: "Full Stack Development",
     org: "SkillHub Classes, Chhatrapati Sambhajinagar",
-    year: "2025 - 2026",
+    year: "2025 — 2026",
   },
 ];
 
@@ -194,14 +202,14 @@ const identityLoop = [
   "MERN Stack",
   "Next.js",
   "React Native",
-  "API Builder",
+  "API Architecture",
   "Database Design",
   "Clean UI/UX",
   "Data Analysis",
 ];
 
 const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 32, filter: "blur(10px)" },
+  hidden: { opacity: 0, y: 28, filter: "blur(10px)" },
   visible: {
     opacity: 1,
     y: 0,
@@ -212,86 +220,8 @@ const fadeUp: Variants = {
 
 const stagger: Variants = {
   hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.085,
-    },
-  },
+  visible: { transition: { staggerChildren: 0.09 } },
 };
-
-const clipReveal: Variants = {
-  hidden: { opacity: 0, y: 32, clipPath: "inset(0 0 100% 0)" },
-  visible: {
-    opacity: 1,
-    y: 0,
-    clipPath: "inset(0 0 0% 0)",
-    transition: { duration: 1.05, ease: EASE },
-  },
-};
-
-const heroLine: Variants = {
-  hidden: { opacity: 0, y: "0.55em", rotateX: -16, filter: "blur(16px)" },
-  visible: {
-    opacity: 1,
-    y: "0em",
-    rotateX: 0,
-    filter: "blur(0px)",
-    transition: { duration: 1.05, ease: EASE },
-  },
-};
-
-const heroTitleStagger: Variants = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.11,
-    },
-  },
-};
-
-function useLiquidHeading<T extends HTMLElement>() {
-  const ref = useRef<T | null>(null);
-
-  useEffect(() => {
-    const element = ref.current;
-    const finePointer = window.matchMedia("(pointer: fine)");
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-    if (!element || !finePointer.matches || reducedMotion.matches) {
-      return;
-    }
-
-    let frame = 0;
-
-    const handlePointerMove = (event: PointerEvent) => {
-      if (event.pointerType !== "mouse") {
-        return;
-      }
-
-      window.cancelAnimationFrame(frame);
-      frame = window.requestAnimationFrame(() => {
-        const rect = element.getBoundingClientRect();
-        const position = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
-        element.style.setProperty("--liquid-track", `${(-0.034 - position * 0.018).toFixed(4)}em`);
-      });
-    };
-
-    const resetTracking = () => {
-      element.style.setProperty("--liquid-track", "-0.034em");
-    };
-
-    element.addEventListener("pointermove", handlePointerMove, { passive: true });
-    element.addEventListener("pointerleave", resetTracking);
-
-    return () => {
-      window.cancelAnimationFrame(frame);
-      element.removeEventListener("pointermove", handlePointerMove);
-      element.removeEventListener("pointerleave", resetTracking);
-    };
-  }, []);
-
-  return ref;
-}
 
 function useIndiaTime() {
   const [time, setTime] = useState("INDIA TIME");
@@ -313,7 +243,6 @@ function useIndiaTime() {
           timeZone: "Asia/Kolkata",
           hour: "2-digit",
           minute: "2-digit",
-          second: "2-digit",
           hour12: true,
         }).format(now),
       );
@@ -330,7 +259,6 @@ function useIndiaTime() {
 
 function IndiaClock() {
   const { time } = useIndiaTime();
-
   return <span>{time} IST</span>;
 }
 
@@ -339,8 +267,8 @@ function HeroStatusCard() {
 
   return (
     <>
-      <span>{greeting}</span>
-      <strong>It&apos;s {time} IST</strong>
+      <span className="status-card-kicker">{greeting}</span>
+      <strong>{time} IST</strong>
       <p>Available for web, mobile, and API product work.</p>
     </>
   );
@@ -353,10 +281,7 @@ function ScrollPlayVideo({ src, soundOn }: { src: string; soundOn: boolean }) {
 
   useEffect(() => {
     const video = videoRef.current;
-
-    if (!video) {
-      return;
-    }
+    if (!video) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -364,10 +289,7 @@ function ScrollPlayVideo({ src, soundOn }: { src: string; soundOn: boolean }) {
         setIsInView(visible);
 
         if (visible) {
-          if (!wasInViewRef.current) {
-            video.currentTime = 0;
-          }
-
+          if (!wasInViewRef.current) video.currentTime = 0;
           wasInViewRef.current = true;
           video.play().catch(() => undefined);
         } else {
@@ -384,17 +306,11 @@ function ScrollPlayVideo({ src, soundOn }: { src: string; soundOn: boolean }) {
 
   useEffect(() => {
     const video = videoRef.current;
-
-    if (!video) {
-      return;
-    }
+    if (!video) return;
 
     video.muted = !soundOn;
     video.volume = soundOn ? 0.8 : 0;
-
-    if (isInView) {
-      video.play().catch(() => undefined);
-    }
+    if (isInView) video.play().catch(() => undefined);
   }, [isInView, soundOn]);
 
   return (
@@ -409,10 +325,7 @@ function ScrollPlayVideo({ src, soundOn }: { src: string; soundOn: boolean }) {
       onLoadedData={(event) => {
         const video = event.currentTarget;
         video.muted = !soundOn;
-
-        if (isInView) {
-          video.play().catch(() => undefined);
-        }
+        if (isInView) video.play().catch(() => undefined);
       }}
     />
   );
@@ -420,10 +333,13 @@ function ScrollPlayVideo({ src, soundOn }: { src: string; soundOn: boolean }) {
 
 export default function Home() {
   const heroRef = useRef<HTMLElement | null>(null);
-  const liquidTitleRef = useLiquidHeading<HTMLHeadingElement>();
   const [soundOn, setSoundOn] = useState(false);
   const [showSoundToggle, setShowSoundToggle] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState("home");
+  const [theme, setTheme] = useState<Theme>("dark");
+  const [themeReady, setThemeReady] = useState(false);
 
   const { scrollYProgress } = useScroll();
   const { scrollYProgress: heroProgress } = useScroll({
@@ -436,95 +352,118 @@ export default function Home() {
     damping: 28,
     mass: 0.4,
   });
-  const portraitY = useTransform(heroProgress, [0, 1], [0, 96]);
-  const portraitScale = useTransform(heroProgress, [0, 1], [1, 1.045]);
-  const orbitalY = useTransform(heroProgress, [0, 1], [0, 150]);
+  const portraitY = useTransform(heroProgress, [0, 1], [0, 72]);
+  const lensY = useTransform(heroProgress, [0, 1], [0, 110]);
+
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => {
+      const saved = window.localStorage.getItem("aether-theme");
+      const preferred = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      setTheme(saved === "light" || saved === "dark" ? saved : preferred);
+      setThemeReady(true);
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
+
+  useEffect(() => {
+    if (!themeReady) return;
+    document.documentElement.dataset.theme = theme;
+    window.localStorage.setItem("aether-theme", theme);
+  }, [theme, themeReady]);
+
+  useEffect(() => {
+    const handleScroll = () => setIsScrolled(window.scrollY > 24);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  useEffect(() => {
+    const sections = navItems
+      .map((item) => document.getElementById(item.toLowerCase()))
+      .filter((section): section is HTMLElement => Boolean(section));
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible?.target.id) setActiveSection(visible.target.id);
+      },
+      { rootMargin: "-32% 0px -58% 0px", threshold: [0.01, 0.2, 0.6] },
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const videos = Array.from(document.querySelectorAll<HTMLVideoElement>("[data-scroll-video]"));
     const visibleVideos = new Set<HTMLVideoElement>();
-
-    if (videos.length === 0) {
-      return;
-    }
+    if (videos.length === 0) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           const video = entry.target as HTMLVideoElement;
-
-          if (entry.isIntersecting && entry.intersectionRatio > 0.2) {
-            visibleVideos.add(video);
-          } else {
-            visibleVideos.delete(video);
-          }
+          if (entry.isIntersecting && entry.intersectionRatio > 0.2) visibleVideos.add(video);
+          else visibleVideos.delete(video);
         });
-
         setShowSoundToggle(visibleVideos.size > 0);
       },
       { rootMargin: "0px 0px -12% 0px", threshold: [0, 0.2, 0.5, 0.8] },
     );
 
     videos.forEach((video) => observer.observe(video));
-
     return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
-
     return () => {
       document.body.style.overflow = "";
     };
   }, [menuOpen]);
 
   useEffect(() => {
-    if (!menuOpen) {
-      return;
-    }
-
+    if (!menuOpen) return;
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setMenuOpen(false);
-      }
+      if (event.key === "Escape") setMenuOpen(false);
     };
-
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [menuOpen]);
 
   const toggleSound = () => {
     const nextSoundState = !soundOn;
-
     setSoundOn(nextSoundState);
     document.querySelectorAll<HTMLVideoElement>("[data-scroll-video]").forEach((video) => {
       video.muted = !nextSoundState;
       video.volume = nextSoundState ? 0.8 : 0;
-
-      if (nextSoundState) {
-        video.play().catch(() => undefined);
-      }
+      if (nextSoundState) video.play().catch(() => undefined);
     });
   };
 
   return (
     <MotionConfig reducedMotion="user">
-      <main className="home-main">
+      <main className="home-main" data-theme={theme}>
         <SignatureCursor />
 
-        <div className="page-atmosphere" aria-hidden="true">
-          <span className="atmosphere-layer atmosphere-layer--one" />
-          <span className="atmosphere-layer atmosphere-layer--two" />
-          <span className="atmosphere-grid" />
+        <div className="aether-background" aria-hidden="true">
+          <span className="mesh-orb mesh-orb--silver" />
+          <span className="mesh-orb mesh-orb--lavender" />
+          <span className="mesh-orb mesh-orb--blue" />
+          <span className="caustic caustic--one" />
+          <span className="caustic caustic--two" />
+          <span className="grain" />
         </div>
 
         <motion.div className="scroll-progress" style={{ scaleX: progressScale }} />
 
         <button
           type="button"
-          className={`sound-toggle ${soundOn ? "is-on" : ""} ${
-            showSoundToggle ? "is-visible" : ""
-          }`.trim()}
+          className={`sound-toggle ${soundOn ? "is-on" : ""} ${showSoundToggle ? "is-visible" : ""}`.trim()}
           onClick={toggleSound}
           aria-pressed={soundOn}
           aria-label={soundOn ? "Turn video sound off" : "Turn video sound on"}
@@ -535,39 +474,50 @@ export default function Home() {
           <span>{soundOn ? "Sound on" : "Sound off"}</span>
         </button>
 
-        <header className="site-header">
+        <header className={`site-header ${isScrolled ? "is-scrolled" : ""}`.trim()}>
           <a href="#home" className="brand-mark" aria-label="Sanket Khule home">
-            <span className="brand-monogram">SK</span>
-            <span className="brand-meta">
-              <span>Sanket Khule</span>
-              <span>Aether / 09</span>
+            <span className="brand-prism" aria-hidden="true"><i /></span>
+            <span className="brand-copy">
+              <strong>Portfolio</strong>
             </span>
           </a>
 
-          <nav aria-label="Main navigation">
-            {navItems.map((item, index) => (
-              <a key={item} href={`#${item.toLowerCase()}`}>
-                <span>{String(index + 1).padStart(2, "0")}</span>
-                {item}
-              </a>
-            ))}
+          <nav className="desktop-nav" aria-label="Main navigation">
+            {navItems.map((item) => {
+              const slug = item.toLowerCase();
+              const active = activeSection === slug;
+              return (
+                <a key={item} href={`#${slug}`} aria-current={active ? "page" : undefined}>
+                  {active ? <motion.span className="nav-active" layoutId="nav-active" /> : null}
+                  <span className="nav-label">{item}</span>
+                </a>
+              );
+            })}
           </nav>
 
-          <a href="mailto:sanketkhule5@gmail.com" className="header-cta">
-            <span>Email me</span>
-            <ArrowUpRight size={14} />
-          </a>
-
-          <button
-            type="button"
-            className="mobile-menu"
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={menuOpen}
-            aria-controls="mobile-nav"
-            onClick={() => setMenuOpen((open) => !open)}
-          >
-            {menuOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
+          <div className="header-actions">
+            <button
+              type="button"
+              className="theme-toggle"
+              onClick={() => setTheme((current) => (current === "dark" ? "light" : "dark"))}
+              aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+            >
+              <span className="theme-icon">
+                {theme === "dark" ? <Moon size={15} /> : <Sun size={15} />}
+              </span>
+            </button>
+            <a href="mailto:sanketkhule5@gmail.com" className="header-cta">Start a project</a>
+            <button
+              type="button"
+              className="mobile-menu"
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-nav"
+              onClick={() => setMenuOpen((open) => !open)}
+            >
+              {menuOpen ? <X size={20} /> : <Menu size={20} />}
+            </button>
+          </div>
         </header>
 
         <AnimatePresence>
@@ -575,39 +525,31 @@ export default function Home() {
             <motion.div
               id="mobile-nav"
               className="mobile-nav"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.35, ease: EASE }}
+              initial={{ opacity: 0, clipPath: "circle(0% at 92% 6%)" }}
+              animate={{ opacity: 1, clipPath: "circle(150% at 92% 6%)" }}
+              exit={{ opacity: 0, clipPath: "circle(0% at 92% 6%)" }}
+              transition={{ duration: 0.55, ease: EASE }}
             >
-              <div className="mobile-nav-orbit" aria-hidden="true">
-                <OrbitalArtwork />
-              </div>
-              <motion.nav
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 24 }}
-                transition={{ duration: 0.55, ease: EASE }}
-                aria-label="Mobile navigation"
-              >
+              <div className="mobile-nav-lens" aria-hidden="true"><OrbitalArtwork /></div>
+              <nav aria-label="Mobile navigation">
                 {navItems.map((item, index) => (
-                  <a key={item} href={`#${item.toLowerCase()}`} onClick={() => setMenuOpen(false)}>
-                    <span>{String(index + 1).padStart(2, "0")}</span>
+                  <motion.a
+                    key={item}
+                    href={`#${item.toLowerCase()}`}
+                    onClick={() => setMenuOpen(false)}
+                    initial={{ opacity: 0, y: 24 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.08 + index * 0.05, duration: 0.5, ease: EASE }}
+                  >
                     {item}
-                  </a>
+                  </motion.a>
                 ))}
-                <a
-                  className="mobile-nav-cta"
-                  href="mailto:sanketkhule5@gmail.com"
-                  onClick={() => setMenuOpen(false)}
-                >
-                  Email me
-                  <ArrowUpRight size={18} />
+                <a className="mobile-nav-cta" href="mailto:sanketkhule5@gmail.com" onClick={() => setMenuOpen(false)}>
+                  Start a project
                 </a>
-              </motion.nav>
+              </nav>
               <div className="mobile-nav-footer">
-                <span>Aether / 09</span>
-                <span>Organic Futurism</span>
+                <span>Chhatrapati Sambhajinagar, India</span>
                 <IndiaClock />
               </div>
             </motion.div>
@@ -615,144 +557,84 @@ export default function Home() {
         </AnimatePresence>
 
         <section className="hero-section" id="home" ref={heroRef}>
-          <div className="hero-topline">
-            <span>Aether / 09 — Organic Futurism</span>
-            <span className="hero-topline-right">
-              <span>Portfolio / 2026</span>
-              <IndiaClock />
-            </span>
-          </div>
-
-          <span className="hero-vertical-label" aria-hidden="true">
-            Obsidian Moss — Atmospheric Index
-          </span>
-
-          <div className="hero-layout">
-            <motion.div className="hero-content" initial="hidden" animate="visible" variants={stagger}>
-              <motion.div className="availability-pill" variants={fadeUp}>
+          <div className="hero-shell">
+            <div className="hero-copy-block">
+              <div className="hero-eyebrow">
                 <span className="availability-dot" aria-hidden="true" />
-                Open for freelance &amp; full-time
-              </motion.div>
-
-              <motion.p className="hero-kicker" variants={fadeUp}>
                 <span>Full Stack Developer</span>
-                <span>MERN</span>
-                <span>React Native</span>
-              </motion.p>
-
-              <motion.h1
-                ref={liquidTitleRef}
-                className="hero-title liquid-heading"
-                variants={heroTitleStagger}
-                aria-label="Sanket Khule"
-              >
-                <motion.span className="hero-title-line" variants={heroLine} aria-hidden="true">
-                  Sanket
-                </motion.span>
-                <motion.span
-                  className="hero-title-line hero-title-line--italic"
-                  variants={heroLine}
-                  aria-hidden="true"
-                >
-                  Khule
-                </motion.span>
-              </motion.h1>
-
-              <div className="hero-lower">
-                <motion.p className="hero-copy" variants={fadeUp}>
-                  Building responsive, scalable, and user-friendly web and mobile applications with
-                  clean UI/UX, robust APIs, and performance-first engineering.
-                </motion.p>
-
-                <motion.div className="hero-actions" variants={fadeUp}>
-                  <MagneticButton href="#projects">
-                    View Projects
-                    <ArrowUpRight size={16} aria-hidden="true" />
-                  </MagneticButton>
-                  <MagneticButton href="/Sanket%20Khule%20CV.pdf" variant="ghost" download>
-                    Download CV
-                    <Download size={16} aria-hidden="true" />
-                  </MagneticButton>
-                  <MagneticButton href="#contact" variant="soft">
-                    Let&apos;s Talk
-                  </MagneticButton>
-                </motion.div>
+                <i aria-hidden="true" />
+                <span>Portfolio 2026</span>
               </div>
 
-              <motion.div className="hero-meta" variants={fadeUp}>
-                <span>
-                  <MapPin size={14} aria-hidden="true" />
-                  Maharashtra, India
-                </span>
-                <span className="hero-meta-rule" aria-hidden="true" />
-                <span>
-                  <span className="status-dot" aria-hidden="true" />
-                  Remote friendly
-                </span>
-              </motion.div>
-            </motion.div>
+              <h1 className="hero-title">
+                <span>Sanket</span>
+                <span className="hero-title-iridescent">Khule.</span>
+              </h1>
 
-            <motion.div
-              className="hero-portrait-stage"
-              initial={{ opacity: 0, y: 36 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.35, duration: 1.15, ease: EASE }}
-            >
-              <motion.div className="hero-orbit-field" style={{ y: orbitalY }} aria-hidden="true">
+              <p className="hero-statement">
+                I engineer responsive web and mobile products where clean interfaces meet robust,
+                scalable systems.
+              </p>
+
+              <div className="hero-actions">
+                <MagneticButton href="#projects">
+                  <Sparkles size={15} aria-hidden="true" />
+                  Explore my work
+                </MagneticButton>
+                <MagneticButton href="/Sanket%20Khule%20CV.pdf" variant="ghost" download>
+                  <Download size={15} aria-hidden="true" />
+                  Download CV
+                </MagneticButton>
+              </div>
+
+              <div className="hero-meta">
+                <span><MapPin size={14} aria-hidden="true" /> Maharashtra, India</span>
+                <span>Open to freelance &amp; full-time</span>
+              </div>
+            </div>
+
+            <div className="hero-visual">
+              <motion.div className="hero-lens-orbit" style={{ y: lensY }} aria-hidden="true">
                 <OrbitalArtwork />
               </motion.div>
 
-              <motion.div
-                className="hero-portrait"
-                initial={{ clipPath: "inset(0 0 100% 0)" }}
-                animate={{ clipPath: "inset(0 0 0% 0)" }}
-                transition={{ delay: 0.35, duration: 1.15, ease: EASE }}
-                style={{ y: portraitY, scale: portraitScale }}
-              >
+              <motion.div className="portrait-glass" style={{ y: portraitY }}>
+                <div className="portrait-refraction portrait-refraction--top" aria-hidden="true" />
+                <div className="portrait-refraction portrait-refraction--bottom" aria-hidden="true" />
                 <Image
                   src="/Sk.png"
                   alt="Sanket Khule in a developer workspace"
                   fill
-                  sizes="(max-width: 900px) 100vw, 42vw"
+                  sizes="(max-width: 900px) 88vw, 42vw"
                   priority
-                  className="object-cover"
+                  className="portrait-image"
                 />
-                <div className="hero-portrait-grade" aria-hidden="true" />
-                <span className="portrait-coordinate" aria-hidden="true">
-                  Fig. 01 / Self
-                </span>
-                <div className="hero-portrait-label">
+                <div className="portrait-grade" aria-hidden="true" />
+                <div className="portrait-caption">
                   <span>Based in</span>
                   <strong>Chhatrapati Sambhajinagar</strong>
                 </div>
               </motion.div>
 
-              <motion.div
-                className="hero-card"
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.8, duration: 0.9, ease: EASE }}
-              >
+              <GlassPanel className="hero-status" reveal={false} tilt={false}>
                 <HeroStatusCard />
-              </motion.div>
+              </GlassPanel>
 
-              <span className="hero-coordinate" aria-hidden="true">
-                19.8762° N / 75.3433° E
-              </span>
-            </motion.div>
+              <GlassPanel className="hero-discipline" reveal={false} tilt={false}>
+                <span>Focus</span>
+                <strong>Web · Mobile · APIs</strong>
+              </GlassPanel>
+            </div>
           </div>
 
-          <div className="scroll-cue" aria-hidden="true">
-            <span>Scroll to explore</span>
-            <i />
-          </div>
+          <div className="scroll-cue" aria-hidden="true"><span /><p>Scroll to enter</p></div>
         </section>
 
-        <section className="ticker-section" aria-label="Developer identity loop">
+        <section className="ticker-section" aria-label="Developer disciplines">
           <div className="ticker-track" aria-hidden="true">
             {[...identityLoop, ...identityLoop].map((item, index) => (
               <span className="ticker-item" key={`${item}-${index}`}>
-                {item}
+                <i />{item}
               </span>
             ))}
           </div>
@@ -760,92 +642,59 @@ export default function Home() {
 
         <section className="section about-section" id="about">
           <div className="section-shell">
-            <SectionHeading index="01" eyebrow="Who I Am" title="Full stack craft with a product mindset." />
+            <SectionHeading
+              eyebrow="About / Perspective"
+              title="Built with logic. Finished with feeling."
+              description="I think across the full product surface—from the first interaction to the system carrying it underneath."
+            />
 
             <div className="about-grid">
-              <motion.div
-                className="about-copy"
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, margin: "-12% 0px" }}
-                variants={stagger}
-              >
+              <motion.div className="about-copy" initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-12% 0px" }} variants={stagger}>
                 <motion.p className="about-lead" variants={fadeUp}>
-                  I am a Full Stack Web Developer with strong hands-on experience in modern frontend
-                  and backend development, API integration, database management, and performance
-                  optimization.
+                  I am a Full Stack Web Developer with hands-on experience across modern frontend,
+                  backend development, API integration, database management, and performance optimization.
                 </motion.p>
                 <motion.p variants={fadeUp}>
-                  My focus is simple: create real-world software that feels polished to use and
-                  reliable behind the scenes, from responsive interfaces to scalable application
-                  architecture.
+                  My focus is straightforward: create real-world software that feels polished to use
+                  and reliable behind the scenes, from responsive interfaces to scalable application architecture.
                 </motion.p>
                 <motion.div className="about-signature" variants={fadeUp}>
-                  <span className="signature-monogram" aria-hidden="true">
-                    SK
-                  </span>
-                  <span className="signature-copy">
-                    <strong>Sanket Khule</strong>
-                    <span>Full Stack Developer</span>
-                  </span>
+                  <span className="signature-prism" aria-hidden="true" />
+                  <span><strong>Sanket Khule</strong><small>Full Stack Developer</small></span>
                 </motion.div>
               </motion.div>
 
-              <motion.figure
-                className="about-media"
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, margin: "-12% 0px" }}
-                variants={clipReveal}
-              >
-                <span className="media-index">Fig. 01 — Identity</span>
+              <GlassPanel className="about-media" tilt={false}>
                 <div className="media-frame">
                   <ScrollPlayVideo src="/about_me.mp4" soundOn={soundOn} />
-                  <div className="media-frame-grid" aria-hidden="true" />
-                  <span className="media-frame-label">Atmospheric field / Studio</span>
+                  <div className="media-glaze" aria-hidden="true" />
+                  <span className="media-label"><Sparkles size={14} /> Product-minded engineering</span>
                 </div>
-                <figcaption className="media-caption">
-                  <Sparkles size={15} aria-hidden="true" />
-                  Modern web and mobile systems
-                </figcaption>
-              </motion.figure>
+              </GlassPanel>
             </div>
 
-            <motion.div
-              className="stats-rail"
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-10% 0px" }}
-              variants={stagger}
-            >
+            <div className="stats-grid">
               {stats.map((stat, index) => (
-                <motion.div className="stat-item" key={stat.label} variants={fadeUp}>
-                  <span className="stat-index">{String(index + 1).padStart(2, "0")}</span>
+                <GlassPanel className="stat-card" key={stat.label} delay={index * 0.06}>
                   <strong>{stat.value}</strong>
                   <span>{stat.label}</span>
-                </motion.div>
+                </GlassPanel>
               ))}
-            </motion.div>
+            </div>
           </div>
         </section>
 
         <section className="section projects-section" id="projects">
           <div className="section-shell">
             <SectionHeading
-              index="02"
-              eyebrow="Selected Work"
-              title="Products built for real use, not just demos."
+              eyebrow="Selected Work / Systems"
+              title="Products made to work in the real world."
+              description="A cross-section of full stack platforms, mobile experiences, analytics tools, and live production work."
             />
-
             <div className="project-list">
               {projects.map((project, index) => (
                 <ProjectCard project={project} index={index} key={project.name} />
               ))}
-            </div>
-
-            <div className="project-list-meta">
-              <span>07 / Selected systems</span>
-              <span>2025 — 2026</span>
             </div>
           </div>
         </section>
@@ -853,48 +702,33 @@ export default function Home() {
         <section className="section experience-section" id="experience">
           <div className="section-shell">
             <SectionHeading
-              index="03"
-              eyebrow="Experience"
-              title="Where business awareness meets execution."
+              eyebrow="Experience / Practice"
+              title="Business awareness, translated into execution."
+              description="Experience shaped by reusable systems, close collaboration, and attention to how products perform after launch."
             />
 
             <div className="experience-list">
               {experiences.map((item, index) => (
-                <motion.article
-                  className="experience-entry"
-                  key={item.company}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-10% 0px" }}
-                  transition={{ duration: 0.85, ease: EASE, delay: index * 0.08 }}
-                >
-                  <span className="experience-number">{String(index + 1).padStart(2, "0")}</span>
-                  <div className="experience-period">
-                    <strong>{item.period}</strong>
-                    <span>{item.location}</span>
-                  </div>
-                  <div className="experience-main">
-                    <h3>{item.company}</h3>
-                    <p className="experience-role">{item.role}</p>
-                    <ul className="experience-details">
-                      {item.details.map((detail) => (
-                        <li key={detail}>{detail}</li>
-                      ))}
-                    </ul>
-                    {item.certificateUrl ? (
-                      <a
-                        className="project-link experience-link"
-                        href={item.certificateUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label={`View ${item.role} certificate`}
-                      >
-                        View certificate
-                        <ArrowUpRight size={16} aria-hidden="true" />
-                      </a>
-                    ) : null}
-                  </div>
-                </motion.article>
+                <GlassPanel className="experience-card" key={item.company} delay={index * 0.08}>
+                  <article>
+                    <div className="experience-meta">
+                      <span>{item.period}</span>
+                      <span>{item.location}</span>
+                    </div>
+                    <div className="experience-main">
+                      <p className="experience-role">{item.role}</p>
+                      <h3>{item.company}</h3>
+                      <ul>
+                        {item.details.map((detail) => <li key={detail}>{detail}</li>)}
+                      </ul>
+                      {item.certificateUrl ? (
+                        <a className="text-link" href={item.certificateUrl} target="_blank" rel="noreferrer">
+                          View certificate
+                        </a>
+                      ) : null}
+                    </div>
+                  </article>
+                </GlassPanel>
               ))}
             </div>
           </div>
@@ -903,35 +737,25 @@ export default function Home() {
         <section className="section skills-section" id="skills">
           <div className="section-shell">
             <SectionHeading
-              index="04"
-              eyebrow="Toolkit"
-              title="A stack tuned for shipping end to end."
+              eyebrow="Capabilities / Toolkit"
+              title="A stack tuned for end-to-end delivery."
+              description="Tools are selected for the problem, then organized into systems that stay understandable as the product grows."
             />
 
-            <div className="skills-matrix">
+            <div className="skills-grid">
               {skillGroups.map((group, index) => {
                 const Icon = group.icon;
-
                 return (
-                  <motion.article
-                    className="skill-row"
-                    key={group.title}
-                    initial={{ opacity: 0, y: 24 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: "-10% 0px" }}
-                    transition={{ duration: 0.75, ease: EASE, delay: index * 0.06 }}
-                  >
-                    <span className="skill-index">{String(index + 1).padStart(2, "0")}</span>
-                    <div className="skill-title">
-                      <Icon size={20} aria-hidden="true" />
+                  <GlassPanel className="skill-card" key={group.title} delay={index * 0.06}>
+                    <article>
+                      <div className="skill-icon"><Icon size={21} aria-hidden="true" /></div>
                       <h3>{group.title}</h3>
-                    </div>
-                    <ul className="skill-list">
-                      {group.items.map((skill) => (
-                        <li key={skill}>{skill}</li>
-                      ))}
-                    </ul>
-                  </motion.article>
+                      <p>{group.description}</p>
+                      <ul>
+                        {group.items.map((skill) => <li key={skill}>{skill}</li>)}
+                      </ul>
+                    </article>
+                  </GlassPanel>
                 );
               })}
             </div>
@@ -941,28 +765,18 @@ export default function Home() {
         <section className="section education-section" id="education">
           <div className="section-shell">
             <SectionHeading
-              index="05"
-              eyebrow="Education"
-              title="A computer science base, sharpened with modern training."
+              eyebrow="Education / Foundation"
+              title="Computer science at the core, modern craft on top."
             />
-
             <div className="education-grid">
               {education.map((item, index) => (
-                <motion.article
-                  className="education-entry"
-                  key={item.title}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-10% 0px" }}
-                  transition={{ duration: 0.85, ease: EASE, delay: index * 0.1 }}
-                >
-                  <span className="education-index">EDU / {String(index + 1).padStart(2, "0")}</span>
-                  <div>
-                    <span className="education-year">{item.year}</span>
+                <GlassPanel className="education-card" key={item.title} delay={index * 0.08}>
+                  <article>
+                    <span>{item.year}</span>
                     <h3>{item.title}</h3>
                     <p>{item.org}</p>
-                  </div>
-                </motion.article>
+                  </article>
+                </GlassPanel>
               ))}
             </div>
           </div>
@@ -971,96 +785,45 @@ export default function Home() {
         <section className="contact-section" id="contact">
           <div className="contact-media" aria-hidden="true">
             <ScrollPlayVideo src="/footer-video.mp4" soundOn={soundOn} />
-            <div className="contact-overlay" />
+            <div className="contact-video-grade" />
           </div>
+          <div className="contact-orbit" aria-hidden="true"><OrbitalArtwork /></div>
 
-          <div className="contact-orbital" aria-hidden="true">
-            <OrbitalArtwork />
-          </div>
-
-          <div className="contact-inner">
-            <motion.div
-              className="contact-kicker"
-              initial={{ opacity: 0, x: -24 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: "-12% 0px" }}
-              transition={{ duration: 0.8, ease: EASE }}
-            >
-              <span>06 / Contact</span>
-              <span className="contact-rule" aria-hidden="true" />
-              <span>Open channel</span>
-            </motion.div>
-
-            <AtmosphericHeading
-              text="Let's build something sharp, scalable, and alive."
-              className="contact-title"
-            />
-
-            <motion.p
-              className="contact-intro"
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-10% 0px" }}
-              transition={{ duration: 0.85, ease: EASE, delay: 0.15 }}
-            >
-              Open to freelance and full-time opportunities across web apps, mobile apps, dashboards,
-              APIs, and modern product experiences.
-            </motion.p>
-
-            <motion.div
-              className="contact-list"
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-10% 0px" }}
-              transition={{ duration: 0.9, ease: EASE, delay: 0.25 }}
-            >
-              <a className="contact-row" href="mailto:sanketkhule5@gmail.com">
-                <Mail size={18} aria-hidden="true" />
-                <span className="contact-label">Email</span>
-                <span className="contact-value">sanketkhule5@gmail.com</span>
-                <ArrowUpRight size={18} aria-hidden="true" />
-              </a>
-              <a className="contact-row" href="tel:+917887636352">
-                <Phone size={18} aria-hidden="true" />
-                <span className="contact-label">Phone</span>
-                <span className="contact-value">+91 7887636352</span>
-                <ArrowUpRight size={18} aria-hidden="true" />
-              </a>
-              <div className="contact-row contact-row--static">
-                <MapPin size={18} aria-hidden="true" />
-                <span className="contact-label">Location</span>
-                <span className="contact-value">Hirapur, Chhatrapati Sambhajinagar</span>
+          <div className="contact-shell">
+            <GlassPanel className="contact-panel" tilt={false}>
+              <span className="contact-eyebrow"><i /> Open channel</span>
+              <AtmosphericHeading text="Have an ambitious idea? Let's make it tangible." className="contact-title" />
+              <p className="contact-intro">
+                Open to freelance and full-time opportunities across web apps, mobile apps,
+                dashboards, APIs, and modern product experiences.
+              </p>
+              <div className="contact-actions">
+                <MagneticButton href="mailto:sanketkhule5@gmail.com">
+                  <Mail size={15} aria-hidden="true" /> Email Sanket
+                </MagneticButton>
+                <MagneticButton href="tel:+917887636352" variant="ghost">
+                  <Phone size={15} aria-hidden="true" /> Call me
+                </MagneticButton>
               </div>
-            </motion.div>
-
-            <div className="contact-note">
-              <span>Available worldwide / Remote friendly</span>
-              <span>India — IST / UTC +5:30</span>
-            </div>
+              <div className="contact-details">
+                <a href="mailto:sanketkhule5@gmail.com"><span>Email</span><strong>sanketkhule5@gmail.com</strong></a>
+                <a href="tel:+917887636352"><span>Phone</span><strong>+91 7887636352</strong></a>
+                <div><span>Location</span><strong>Hirapur, Chhatrapati Sambhajinagar</strong></div>
+              </div>
+            </GlassPanel>
           </div>
         </section>
 
         <footer className="site-footer">
-          <span className="footer-watermark" aria-hidden="true">
-            AETHER
-          </span>
-          <div className="footer-inner">
-            <div className="footer-top">
-              <div className="footer-brand">
-                <span>Aether / 09 — Organic Futurism</span>
-                <strong>Sanket Khule</strong>
-              </div>
-              <a href="#home" className="back-to-top">
-                Back to top
-                <ArrowUp size={15} aria-hidden="true" />
-              </a>
+          <div className="footer-shell">
+            <div className="footer-brand">
+              <span className="brand-prism" aria-hidden="true"><i /></span>
+              <div><strong>Portfolio</strong><span>Designed &amp; developed by Sanket Khule</span></div>
             </div>
-            <div className="footer-bottom">
-              <span>Full Stack Developer</span>
-              <span>© 2026 Sanket Khule</span>
-              <span>Designed and developed with precision</span>
-            </div>
+            <p>Full Stack Developer · Maharashtra, India</p>
+            <a href="#home" className="back-to-top">Back to top</a>
           </div>
+          <div className="footer-base"><span>© 2026 Sanket Khule</span><span>Clarity in every layer.</span></div>
         </footer>
       </main>
     </MotionConfig>

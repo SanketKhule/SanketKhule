@@ -1,38 +1,30 @@
 import type { Metadata, Viewport } from "next";
-import { Bodoni_Moda, Gantari, Instrument_Serif, Martian_Mono } from "next/font/google";
+import { IBM_Plex_Mono, Manrope, Sora } from "next/font/google";
 import "./globals.css";
 
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument",
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  display: "swap",
-});
-
-const bodoni = Bodoni_Moda({
-  variable: "--font-bodoni",
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  display: "swap",
-});
-
-const gantari = Gantari({
-  variable: "--font-gantari",
+const sora = Sora({
+  variable: "--font-sora",
   subsets: ["latin"],
   display: "swap",
 });
 
-const martianMono = Martian_Mono({
-  variable: "--font-martian",
+const manrope = Manrope({
+  variable: "--font-manrope",
   subsets: ["latin"],
+  display: "swap",
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  variable: "--font-ibm-plex-mono",
+  subsets: ["latin"],
+  weight: ["400", "500"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
   title: "Sanket Khule | Full Stack Developer",
   description:
-    "AETHER / 09 — an organic futurist portfolio for Sanket Khule, full stack developer across web, mobile, backend, database, and data-driven work.",
+    "The portfolio of Sanket Khule, a full stack developer building refined web, mobile, backend, and data-driven products.",
   keywords: [
     "Sanket Khule",
     "Full Stack Developer",
@@ -59,8 +51,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#121C1B",
-  colorScheme: "dark",
+  themeColor: "#090D17",
+  colorScheme: "dark light",
 };
 
 export default function RootLayout({
@@ -71,7 +63,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${instrumentSerif.variable} ${bodoni.variable} ${gantari.variable} ${martianMono.variable} h-full antialiased`}
+      className={`${sora.variable} ${manrope.variable} ${ibmPlexMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">{children}</body>

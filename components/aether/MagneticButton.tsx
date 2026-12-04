@@ -2,7 +2,7 @@
 
 import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
 import type { ReactNode, PointerEvent } from "react";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 
 type MagneticButtonProps = {
   children: ReactNode;
@@ -26,6 +26,14 @@ export default function MagneticButton({
   const y = useMotionValue(0);
   const springX = useSpring(x, { stiffness: 240, damping: 20, mass: 0.4 });
   const springY = useSpring(y, { stiffness: 240, damping: 20, mass: 0.4 });
+  const rippleTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(
+    () => () => {
+      if (rippleTimer.current) clearTimeout(rippleTimer.current);
+    },
+    [],
+  );
 
   const handlePointerMove = (event: PointerEvent<HTMLAnchorElement>) => {
     if (reduceMotion || event.pointerType !== "mouse" || !ref.current) {
@@ -42,6 +50,19 @@ export default function MagneticButton({
     y.set(0);
   };
 
+  const handlePointerDown = (event: PointerEvent<HTMLAnchorElement>) => {
+    const element = event.currentTarget;
+    const rect = element.getBoundingClientRect();
+    element.style.setProperty("--ripple-x", `${event.clientX - rect.left}px`);
+    element.style.setProperty("--ripple-y", `${event.clientY - rect.top}px`);
+    element.classList.remove("is-rippling");
+    void element.offsetWidth;
+    element.classList.add("is-rippling");
+
+    if (rippleTimer.current) clearTimeout(rippleTimer.current);
+    rippleTimer.current = setTimeout(() => element.classList.remove("is-rippling"), 700);
+  };
+
   return (
     <motion.a
       ref={ref}
@@ -51,6 +72,7 @@ export default function MagneticButton({
       className={`magnetic-button magnetic-button--${variant} ${className}`.trim()}
       style={{ x: springX, y: springY }}
       onPointerMove={handlePointerMove}
+      onPointerDown={handlePointerDown}
       onPointerLeave={resetPosition}
       onBlur={resetPosition}
       whileTap={reduceMotion ? undefined : { scale: 0.985 }}

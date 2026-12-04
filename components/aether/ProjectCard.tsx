@@ -1,6 +1,5 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
 import type { CSSProperties, PointerEvent } from "react";
@@ -24,25 +23,29 @@ type ProjectCardProps = {
 
 function ProjectDiagram({ index }: { index: number }) {
   return (
-    <svg
-      className={`project-diagram ${index % 2 === 0 ? "is-round" : "is-linear"}`}
-      viewBox="0 0 520 360"
-      aria-hidden="true"
-    >
+    <svg className="project-diagram" viewBox="0 0 600 420" aria-hidden="true">
+      <defs>
+        <linearGradient id={`prism-${index}`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="currentColor" stopOpacity="0.08" />
+          <stop offset="0.5" stopColor="currentColor" stopOpacity="0.7" />
+          <stop offset="1" stopColor="currentColor" stopOpacity="0.12" />
+        </linearGradient>
+        <filter id={`soft-${index}`} x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="12" />
+        </filter>
+      </defs>
       <g className="diagram-grid">
-        <path d="M0 90H520M0 180H520M0 270H520M130 0V360M260 0V360M390 0V360" />
+        <path d="M0 105H600M0 210H600M0 315H600M150 0V420M300 0V420M450 0V420" />
       </g>
-      <g className="diagram-orbits">
-        <circle cx="286" cy="178" r="112" />
-        <circle cx="286" cy="178" r="74" />
-        <ellipse cx="286" cy="178" rx="160" ry="72" transform="rotate(-24 286 178)" />
+      <ellipse className="diagram-glow" cx="300" cy="212" rx="128" ry="82" filter={`url(#soft-${index})`} />
+      <g className="diagram-lens">
+        <ellipse cx="300" cy="210" rx="168" ry="112" transform="rotate(-18 300 210)" />
+        <ellipse cx="300" cy="210" rx="118" ry="168" transform="rotate(38 300 210)" />
+        <circle cx="300" cy="210" r="82" />
       </g>
-      <g className="diagram-ticks">
-        <path d="M80 64h30M80 64v30M440 296h-30M440 296v-30" />
-        <path d="M286 44v20M286 292v20M152 178h20M400 178h20" />
-      </g>
-      <path className="diagram-path" d="M106 270C178 238 212 122 286 178S370 286 432 102" />
-      <circle className="diagram-node" cx="432" cy="102" r="4" />
+      <path className="diagram-prism" fill={`url(#prism-${index})`} d="M300 88 414 285H186L300 88Z" />
+      <path className="diagram-beam" d="M84 258C196 238 220 143 301 210s144 42 215-30" />
+      <circle className="diagram-node" cx="516" cy="180" r="5" />
     </svg>
   );
 }
@@ -55,9 +58,7 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
   const springRotateY = useSpring(rotateY, { stiffness: 180, damping: 22, mass: 0.4 });
 
   const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
-    if (reduceMotion || event.pointerType !== "mouse") {
-      return;
-    }
+    if (reduceMotion || event.pointerType !== "mouse") return;
 
     const rect = event.currentTarget.getBoundingClientRect();
     const relativeX = (event.clientX - rect.left) / rect.width;
@@ -76,11 +77,11 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
 
   return (
     <motion.article
-      className={`project-entry ${index === 0 ? "is-featured" : ""}`.trim()}
-      initial={{ opacity: 0, y: 46 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-10% 0px" }}
-      transition={{ duration: 0.9, ease: EASE }}
+      className={`project-entry ${index === 0 || index === 5 ? "is-wide" : ""}`.trim()}
+      initial={{ opacity: 0, y: 42, filter: "blur(9px)" }}
+      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      viewport={{ once: true, margin: "-8% 0px" }}
+      transition={{ duration: 0.85, ease: EASE, delay: (index % 2) * 0.06 }}
     >
       <motion.div
         className="project-card"
@@ -88,7 +89,7 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
           {
             "--tone": project.tone,
             "--mx": "50%",
-            "--my": "50%",
+            "--my": "30%",
             rotateX: springRotateX,
             rotateY: springRotateY,
             transformPerspective: 1400,
@@ -99,32 +100,7 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
         onBlur={resetTilt}
         data-cursor="hover"
       >
-        <div className="project-rail">
-          <span className="project-number">{String(index + 1).padStart(2, "0")}</span>
-          <span className="project-type">{project.type}</span>
-        </div>
-
-        <div className="project-info">
-          <h3>{project.name}</h3>
-          <p>{project.summary}</p>
-          <ul className="project-stack" aria-label={`${project.name} technology stack`}>
-            {project.stack.map((tech) => (
-              <li key={tech}>{tech}</li>
-            ))}
-          </ul>
-          {project.demoUrl ? (
-            <a
-              className="project-link"
-              href={project.demoUrl}
-              target="_blank"
-              rel="noreferrer"
-              data-cursor="hover"
-            >
-              View live
-              <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
-          ) : null}
-        </div>
+        <span className="project-refraction" aria-hidden="true" />
 
         <div className="project-visual" aria-hidden="true">
           {project.image ? (
@@ -132,16 +108,32 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
               src={project.image}
               alt=""
               fill
-              sizes="(max-width: 900px) 100vw, 38vw"
+              sizes="(max-width: 800px) 100vw, 52vw"
               className="project-image"
             />
           ) : (
             <ProjectDiagram index={index} />
           )}
-          <span className="project-visual-label">
-            FIG. {String(index + 1).padStart(2, "0")} / {project.type}
-          </span>
-          <span className="project-visual-index">{String(index + 1).padStart(2, "0")}</span>
+          <div className="project-visual-grade" />
+          <span className="project-type">{project.type}</span>
+        </div>
+
+        <div className="project-info">
+          <div>
+            <span className="project-kicker">Selected system</span>
+            <h3>{project.name}</h3>
+          </div>
+          <p>{project.summary}</p>
+          <ul className="project-stack" aria-label={`${project.name} technology stack`}>
+            {project.stack.map((tech) => <li key={tech}>{tech}</li>)}
+          </ul>
+          {project.demoUrl ? (
+            <a className="text-link" href={project.demoUrl} target="_blank" rel="noreferrer">
+              Visit live project
+            </a>
+          ) : (
+            <span className="project-private">Case study available on request</span>
+          )}
         </div>
       </motion.div>
     </motion.article>
