@@ -29,6 +29,7 @@ import type { Variants } from "framer-motion";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
+import Feedback from "@/components/Feedback";
 import {
   AtmosphericHeading,
   EASE,
@@ -51,7 +52,7 @@ type Experience = {
 
 type Theme = "dark" | "light";
 
-const navItems = ["Home", "About", "Projects", "Experience", "Skills", "Contact"];
+const navItems = ["Home", "About", "Projects", "Experience", "Skills", "Feedback", "Contact"];
 
 const projects: Project[] = [
   {
@@ -781,6 +782,8 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        <Feedback />
 
         <section className="contact-section" id="contact">
           <div className="contact-media" aria-hidden="true">
